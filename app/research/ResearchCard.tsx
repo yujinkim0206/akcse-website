@@ -8,6 +8,7 @@ type Research = {
   subtitle: string;
   published_date: string;
   preview_img_src: string;
+  view_count: number;
 };
 
 export default function ResearchCard({ research }: { research: Research }) {
@@ -23,6 +24,9 @@ export default function ResearchCard({ research }: { research: Research }) {
         <div className="mt-3">
           <h6 className="text-lg sm:text-xl font-medium">{research.title}</h6>
           <p className="line-clamp-2 text-sm text-[var(--subtitle)]" dangerouslySetInnerHTML={{ __html: research.subtitle }} />
+          <p className="mt-1 text-xs text-[var(--subtitle)]">
+            {(research.view_count ?? 0).toLocaleString()} views
+          </p>
         </div>
       </div>
     </Link>
