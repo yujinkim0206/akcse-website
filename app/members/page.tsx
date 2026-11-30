@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { createClient } from "@supabase/supabase-js";
 import config from "@/app/config";
 
@@ -69,14 +70,15 @@ export default async function MembersPage() {
     }
   }
 
-  const MemberCard = ({ member }: { member: any }) => (
+  const MemberCard = ({ member }: { member: Member }) => (
     <div className="w-60 bg-white p-4 text-center shadow-md">
       {member.image && (
-        <img
+        <Image
           src={member.image}
           alt={`${member.name}'s profile`}
-          loading="lazy"
-          decoding="async"
+          width={180}
+          height={220}
+          sizes="180px"
           className="mx-auto mb-2 h-55 w-45 object-cover"
         />
       )}
