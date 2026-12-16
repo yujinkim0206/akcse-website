@@ -15,6 +15,7 @@ import SubHeaderBlock from "./ArticleBlocks/SubHeaderBlock";
 import TableBlock from "./ArticleBlocks/TableBlock";
 import OrderedListBlock from "./ArticleBlocks/OrderedListBlock";
 import UnorderedListBlock from "./ArticleBlocks/UnorderedListBlock";
+import ViewCounter from "./ViewCounter";
 
 const supabaseUrl = config.supabaseUrl;
 const supabaseKey = config.supabaseKey;
@@ -132,6 +133,9 @@ export default async function ProjectDetail({
           <p className="mx-auto mt-2 text-center text-[var(--subtitle)] sm:mt-4 md:max-w-[75%]" dangerouslySetInnerHTML={{ __html: data.subtitle }} />
           <p className="mx-auto mt-1 text-center text-[var(--subtitle)] sm:mt-1 md:max-w-[75%]">
             {data.published_date.split("T")[0]}
+          </p>
+          <p className="mx-auto mt-1 text-center text-[var(--subtitle)] sm:mt-1 md:max-w-[75%]">
+            {<ViewCounter id={data.id} initialCount={data.view_count ?? 0} />}
           </p>
           <div className="mx-auto mt-1 sm:mt-3 md:max-w-[75%]">
             {data.article_data?.map(
