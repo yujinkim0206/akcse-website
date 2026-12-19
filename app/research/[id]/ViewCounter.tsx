@@ -1,4 +1,4 @@
-// Increments the article's view count at most once per day per browser.
+// Increments the article's view count at most once per 30 minutes per browser.
 "use client";
 
 import { useEffect, useState } from "react";
@@ -6,6 +6,8 @@ import { createClient } from "@supabase/supabase-js";
 import config from "@/app/config";
 
 const supabase = createClient(config.supabaseUrl, config.supabaseKey);
+
+const VIEW_COOLDOWN_MS = 30 * 60 * 1000; // 30 minutes
 
 export default function ViewCounter({
   id,
@@ -18,9 +20,10 @@ export default function ViewCounter({
 
   useEffect(() => {
   const key = `viewed_${id}`;
-  const today = new Date().toDateString();
-  if (localStorage.getItem(key) === today) return; // Already counted today
-  localStorage.setItem(key, today);
+  const now = Date.now();
+  const last = Number(localStorage.getItem(key));
+  if (last && now - last < VIEW_COOLDOWN_MS) return; // Counted recently
+  localStorage.setItem(key, String(now));
 
   supabase.rpc("increment_view", { article_id: id }).then(({ error }) => {
     if (!error) setCount((c) => c + 1); // Reflect the new view without refetching
